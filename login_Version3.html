@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — Welcome back</title>
+
+  <!-- Google Font (optional) -->
+  <link href="style.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent-1:#5b4bff;
+      --accent-2:#5a7bff;
+      --input-bg:#f7f7fa;
+      --border:#e6e7eb;
+      --shadow: 0 10px 30px rgba(18, 22, 38, 0.08);
+      --radius:18px;
+      --radius-sm:10px;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(90,100,130,0.03) 0 1px, transparent 1px),
+        radial-gradient(circle at 80% 90%, rgba(90,100,130,0.03) 0 1px, transparent 1px),
+        var(--bg);
+      background-size: 16px 16px, 16px 16px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      color:#111827;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:48px 24px;
+      box-sizing:border-box;
+    }
+
+    .wrapper{
+      max-width:720px;
+      width:100%;
+      text-align:center;
+    }
+
+    .logo {
+      display:inline-flex;
+      width:72px;
+      height:72px;
+      border-radius:18px;
+      align-items:center;
+      justify-content:center;
+      margin:0 auto 18px;
+      background: linear-gradient(180deg, #6c5cff 0%, #4b6bff 100%);
+      box-shadow: 0 6px 18px rgba(75, 58, 255, 0.16), inset 0 -6px 18px rgba(255,255,255,0.08);
+    }
+    .logo svg { filter: drop-shadow(0 2px 6px rgba(12, 20, 40, 0.12)); }
+
+    h1{
+      font-size:40px;
+      margin:0 0 10px;
+      font-weight:800;
+      letter-spacing:-0.02em;
+    }
+
+    p.lead{
+      margin:0 0 28px;
+      color:var(--muted);
+      font-size:18px;
+    }
+
+    /* Card */
+    .card{
+      background:var(--card);
+      border-radius:24px;
+      padding:28px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(15,23,42,0.04);
+      max-width:540px;
+      margin:22px auto 0;
+      text-align:left;
+      position:relative;
+    }
+
+    label.field-label{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-weight:600;
+      margin-bottom:8px;
+      color:#111827;
+    }
+    label small {
+      font-weight:500;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .field{
+      margin-bottom:18px;
+    }
+
+    .input{
+      display:flex;
+      align-items:center;
+      background:var(--input-bg);
+      border:1px solid var(--border);
+      padding:12px 14px;
+      border-radius:12px;
+      gap:12px;
+      transition:box-shadow .15s ease, border-color .15s ease;
+    }
+
+    .input:focus-within{
+      box-shadow: 0 4px 18px rgba(91,75,255,0.12);
+      border-color: rgba(91,75,255,0.2);
+    }
+
+    .input .icon{
+      width:20px;
+      height:20px;
+      opacity:.9;
+      flex:0 0 20px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      color:#6b7280;
+    }
+
+    input[type="email"], input[type="password"]{
+      border:0;
+      background:transparent;
+      outline:none;
+      font-size:16px;
+      width:100%;
+      color:#0f172a;
+      font-weight:500;
+    }
+
+    .helper-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:14px;
+    }
+
+    .checkbox {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:#111827;
+      font-weight:500;
+      cursor:pointer;
+      user-select:none;
+    }
+    .checkbox input { width:16px; height:16px; accent-color: var(--accent-1); cursor:pointer; }
+
+    .forgot{
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+    }
+    .forgot:hover { text-decoration:underline; color:#374151; }
+
+    /* Login button */
+    .btn-login{
+      width:100%;
+      padding:16px 18px;
+      border-radius:12px;
+      border:0;
+      font-weight:700;
+      font-size:18px;
+      color:white;
+      cursor:pointer;
+      background: linear-gradient(180deg,var(--accent-1), var(--accent-2));
+      box-shadow: 0 8px 22px rgba(85,63,255,0.18);
+      transition:transform .08s ease, box-shadow .12s ease, opacity .12s;
+    }
+    .btn-login:active{ transform:translateY(1px); }
+    .btn-login:disabled{ opacity:0.6; cursor:not-allowed; box-shadow:none; }
+
+    .terms{
+      margin-top:12px;
+      color:var(--muted);
+      font-size:13px;
+      padding-top:12px;
+      border-top:1px solid rgba(15,23,42,0.03);
+      border-bottom-left-radius:16px;
+      border-bottom-right-radius:16px;
+    }
+    .terms a { color:#4b5563; text-decoration:underline; }
+
+    /* small text */
+    .small-muted{
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* responsive */
+    @media (max-width:520px){
+      .card{ padding:18px; border-radius:16px; }
+      h1{ font-size:32px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrapper" aria-live="polite">
+    <div class="logo" aria-hidden="true">
+      <!-- small brand icon (6 dots) -->
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="4" y="4" width="8" height="8" rx="2" fill="#fff"/>
+        <rect x="14" y="4" width="8" height="8" rx="2" fill="#fff"/>
+        <rect x="24" y="4" width="8" height="8" rx="2" fill="#fff"/>
+        <rect x="4" y="14" width="8" height="8" rx="2" fill="#fff"/>
+        <rect x="14" y="14" width="8" height="8" rx="2" fill="#fff"/>
+        <rect x="24" y="14" width="8" height="8" rx="2" fill="#fff"/>
+      </svg>
+    </div>
+
+    <h1>Bienvenue!</h1>
+    <p class="lead">Entrez votre adresse e-mail ci-dessous pour vous connecter à votre compte.</p>
+
+    <form class="card" id="loginForm" autocomplete="on" novalidate>
+      <!-- Email -->
+      <div class="field">
+        <label class="field-label" for="email">
+          <span>Email <span style="color:#ef4444;">*</span></span>
+        </label>
+
+        <div class="input" role="group" aria-labelledby="email">
+          <span class="icon" aria-hidden="true">
+            <!-- mail icon -->
+            <svg width="18" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 2.5C1 1.67157 1.67157 1 2.5 1H17.5C18.3284 1 19 1.67157 19 2.5V11.5C19 12.3284 18.3284 13 17.5 13H2.5C1.67157 13 1 12.3284 1 11.5V2.5Z" stroke="#9CA3AF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 3.5L10 8.5L18 3.5" stroke="#9CA3AF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <input id="email" name="email" type="email" placeholder="flowlet@gmail.com" required aria-required="true"/>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="field">
+        <div class="field-label" style="margin-bottom:8px;">
+          <span>Mot de passe<span style="color:#ef4444;">*</span></span>
+          <a href="#" class="forgot" id="forgotLink">Mot de passse oublié?</a>
+        </div>
+
+        <div class="input" style="position:relative;">
+          <span class="icon" aria-hidden="true">
+            <!-- lock icon -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="11" width="12" height="9" rx="2" stroke="#9CA3AF" stroke-width="1.2"/>
+              <path d="M8 11V8a4 4 0 118 0v3" stroke="#9CA3AF" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </span>
+
+          <input id="password" name="password" type="password" placeholder="••••••••••••" required aria-required="true" />
+          <button type="button" id="togglePwd" aria-pressed="false" aria-label="Toggle password visibility" title="Toggle password" style="border:0;background:transparent;padding:6px;display:inline-flex;align-items:center;justify-content:center;">
+            <!-- eye icon -->
+            <svg id="eyeOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" stroke="#6b7280" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="12" r="3" stroke="#6b7280" stroke-width="1.2"/>
+            </svg>
+            <svg id="eyeClosed" width="20" height="20" viewBox="0 0 24 24" fill="none" style="display:none" aria-hidden="true">
+              <path d="M17.94 17.94A10.97 10.97 0 0112 19c-6 0-10-7-10-7a20.55 20.55 0 014.17-4.85" stroke="#6b7280" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M1 1l22 22" stroke="#6b7280" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="helper-row" style="margin-top:4px;">
+        <label class="checkbox"><input type="checkbox" id="remember" name="remember"> Se souvenir de moi</label>
+      </div>
+
+      <div style="margin-top:6px;">
+        <button class="btn-login" id="loginBtn" type="submit">Se connecter</button>
+      </div>
+
+      <div class="terms small-muted" style="margin-top:14px;">
+        En cliquant sur continuer, vous acceptez notre <a href="#" target="_blank" rel="noopener">Conditions d'utilisation</a> et <a href="#" target="_blank" rel="noopener">Politique de confidentialité</a>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    (function(){
+      const form = document.getElementById('loginForm');
+      const email = document.getElementById('email');
+      const password = document.getElementById('password');
+      const toggle = document.getElementById('togglePwd');
+      const eyeOpen = document.getElementById('eyeOpen');
+      const eyeClosed = document.getElementById('eyeClosed');
+      const btn = document.getElementById('loginBtn');
+
+      // Toggle password visibility
+      toggle.addEventListener('click', () => {
+        const visible = password.type === 'text';
+        password.type = visible ? 'password' : 'text';
+        toggle.setAttribute('aria-pressed', String(!visible));
+        eyeOpen.style.display = visible ? '' : 'none';
+        eyeClosed.style.display = visible ? 'none' : '';
+      });
+
+      // Basic validation + visual feedback
+      function validate() {
+        const validEmail = email.checkValidity();
+        const validPass = password.value.trim().length >= 6;
+        btn.disabled = !(validEmail && validPass);
+        return validEmail && validPass;
+      }
+
+      email.addEventListener('input', validate);
+      password.addEventListener('input', validate);
+      window.addEventListener('load', validate);
+
+      // Handle form submit (demo)
+      form.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        if(!validate()){
+          // Simple accessible notification
+          if(!email.checkValidity()){
+            email.focus();
+            email.setCustomValidity("Please enter a valid email.");
+            email.reportValidity();
+            setTimeout(()=> email.setCustomValidity(""), 1500);
+          } else {
+            password.focus();
+          }
+          return;
+        }
+
+        // Simulate login / show simple feedback
+        btn.textContent = "Signing in...";
+        btn.disabled = true;
+
+        setTimeout(() => {
+          // In a real app, replace with real authentication request
+          alert("Demo: credentials submitted\nEmail: " + email.value);
+          btn.textContent = "Login";
+          validate();
+        }, 900);
+      });
+
+      // keyboard: Enter in password triggers submit (handled by form)
+      // prevent accidental navigation on forgotten link
+      document.getElementById('forgotLink').addEventListener('click', (ev) => {
+        ev.preventDefault();
+        alert('Forgot password flow — replace with real link.');
+      });
+    })();
+  </script>
+</body>
+</html>
